@@ -1,0 +1,28 @@
+{
+  "generationParameters": {
+    "generationDate": "Wed Jan 28 2026 16:30:25 GMT+0100 (Central European Standard Time)",
+    "generatorPlatform": "Visual Studio Code",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "https://vhhrlds4ci.sap.hiperusera.es:44300/sap/opu/odata4/sap/zui_test_flexv4/srvd/sap/zcds_test_flexv4/0001/",
+    "appName": "zmastedetailv4_fpm",
+    "appTitle": "Master Detail",
+    "appDescription": "Master Detail",
+    "appNamespace": "app.custom",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.114.0",
+    "enableEslint": false,
+    "enableTypeScript": true,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.20.1",
+    "template": "Custom Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "ztest_cds_product"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "_version": "1.53.0",
+  "sap.app": {
+    "id": "app.custom.zmastedetailv4fpm",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:fpm",
+      "version": "1.20.1",
+      "toolsId": "4e1b1e39-2d5f-4390-9fb1-d591e89429da"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_test_flexv4/srvd/sap/zcds_test_flexv4/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.136.11",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.core": {},
+        "sap.f": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "app.custom.zmastedetailv4fpm.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "rootView": {
+      "viewName": "sap.fe.templates.RootContainer.view.Fcl",
+      "type": "XML",
+      "async": true,
+      "id": "appRootView"
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "flexibleColumnLayout": {
+          "defaultTwoColumnLayoutType": "TwoColumnsMidExpanded",
+          "layoutResizingDisabled": true
+        }
+      },
+      "routes": [
+        {
+          "name": "ztest_cds_productMain",
+          "pattern": ":?query:",
+          "target": [
+            "ztest_cds_productMain"
+          ]
+        },
+        {
+          "name": "ztest_cds_productObjectPagePage",
+          "pattern": "ztest_cds_product({ztest_cds_productKey}):?query:",
+          "target": [
+            "ztest_cds_productMain",
+            "ztest_cds_productObjectPagePage"
+          ]
+        }
+      ],
+      "targets": {
+        "ztest_cds_productMain": {
+          "type": "Component",
+          "id": "ztest_cds_productMain",
+          "name": "sap.fe.core.fpm",
+          "options": {
+            "settings": {
+              "navigation": {
+                "ztest_cds_product": {
+                  "detail": {
+                    "route": "ztest_cds_productObjectPagePage"
+                  }
+                }
+              },
+              "contextPath": "/ztest_cds_product",
+              "viewName": "app.custom.zmastedetailv4fpm.ext.main.Main"
+            }
+          },
+          "controlAggregation": "beginColumnPages",
+          "contextPattern": ""
+        },
+        "ztest_cds_productObjectPagePage": {
+          "type": "Component",
+          "id": "ztest_cds_productObjectPagePage",
+          "name": "sap.fe.core.fpm",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/ztest_cds_product",
+              "viewName": "app.custom.zmastedetailv4fpm.ext.view.ObjectPage",
+              "showFullScreenButton": false,
+              "showCloseButton": false
+            }
+          },
+          "layout": "TwoColumnsMidExpanded",
+          "controlAggregation": "midColumnPages",
+          "contextPattern": "/ztest_cds_product({ztest_cds_productKey})"
+        }
+      }
+    }
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  },
+  "sap.fiori": {}
+}

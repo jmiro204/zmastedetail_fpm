@@ -1,0 +1,26 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+    xmlns:macros="sap.fe.macros" xmlns:f="sap.f"
+    controllerName="app.custom.zmastedetailv4fpm.ext.main.Main">
+    <f:DynamicPage>
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{i18n>appTitle}" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+            <VBox>
+                <SearchField id="idSearchField" width="100%" search=".onSearchFieldTable" />
+                <macros:Table 
+                    metaPath="/ztest_cds_product/@com.sap.vocabularies.UI.v1.LineItem"
+                    selectionMode="ForceMulti" 
+                    personalization="false"
+                    enableExport="false"
+                    id="idProductTable"
+                    beforeRebindTable=".onBeforeRebindTable"
+                />
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
